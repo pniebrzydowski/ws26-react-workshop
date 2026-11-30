@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { Trip } from "../_mocks_/trips";
 import { TripListItem } from "./TripListItem";
 import { useTrips } from "../store/useTrips";
+import styles from "./TripList.module.css";
 
 export function TripList() {
   const [lastClickedTrip, setLastClickedTrip] = useState<Trip["id"]>();
@@ -9,7 +10,7 @@ export function TripList() {
 
   return (
     <>
-      {trips.length < 2 && <p>Hey, you need to plan more trips!</p>}
+      {trips.length < 5 && <p className={styles.yellow}>Hey, you need to plan more trips!</p>}
 
       <ul>
         {trips.map((trip) => (

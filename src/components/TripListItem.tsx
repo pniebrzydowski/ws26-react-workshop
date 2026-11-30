@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { Trip } from "../_mocks_/trips";
+import styles from "./TripListItem.module.css";
 
 interface TripListItemProps {
   trip: Trip;
@@ -9,7 +10,7 @@ interface TripListItemProps {
 
 export function TripListItem({ trip, isLastClicked, onButtonClick }: TripListItemProps) {
   return (
-    <li className={isLastClicked ? "last-clicked" : ""}>
+    <li className={isLastClicked ? styles.yellow : ""}>
       {trip.name} | {trip.date} | {trip.description} |{" "}
       <Link to="/trip-detail/$tripId" params={{ tripId: String(trip.id) }}>
         Go to details
