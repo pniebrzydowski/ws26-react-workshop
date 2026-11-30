@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as TripFormRouteImport } from './routes/trip-form'
 import { Route as TripOverviewRouteImport } from './routes/trip-overview'
 import { Route as TripDetailTripIdRouteImport } from './routes/trip-detail.$tripId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TripFormRoute = TripFormRouteImport.update({
+  id: '/trip-form',
+  path: '/trip-form',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TripOverviewRoute = TripOverviewRouteImport.update({
@@ -31,30 +37,35 @@ const TripDetailTripIdRoute = TripDetailTripIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/trip-form': typeof TripFormRoute
   '/trip-overview': typeof TripOverviewRoute
   '/trip-detail/$tripId': typeof TripDetailTripIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/trip-form': typeof TripFormRoute
   '/trip-overview': typeof TripOverviewRoute
   '/trip-detail/$tripId': typeof TripDetailTripIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/trip-form': typeof TripFormRoute
   '/trip-overview': typeof TripOverviewRoute
   '/trip-detail/$tripId': typeof TripDetailTripIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/trip-overview' | '/trip-detail/$tripId'
+  fullPaths: '/' | '/trip-form' | '/trip-overview' | '/trip-detail/$tripId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/trip-overview' | '/trip-detail/$tripId'
-  id: '__root__' | '/' | '/trip-overview' | '/trip-detail/$tripId'
+  to: '/' | '/trip-form' | '/trip-overview' | '/trip-detail/$tripId'
+  id:
+    '__root__' | '/' | '/trip-form' | '/trip-overview' | '/trip-detail/$tripId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  TripFormRoute: typeof TripFormRoute
   TripOverviewRoute: typeof TripOverviewRoute
   TripDetailTripIdRoute: typeof TripDetailTripIdRoute
 }
@@ -66,6 +77,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trip-form': {
+      id: '/trip-form'
+      path: '/trip-form'
+      fullPath: '/trip-form'
+      preLoaderRoute: typeof TripFormRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trip-overview': {
@@ -87,6 +105,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  TripFormRoute: TripFormRoute,
   TripOverviewRoute: TripOverviewRoute,
   TripDetailTripIdRoute: TripDetailTripIdRoute,
 }
