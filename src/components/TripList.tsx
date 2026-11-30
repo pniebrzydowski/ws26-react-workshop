@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { trips, type Trip } from "../_mocks_/trips";
+import type { Trip } from "../_mocks_/trips";
 import { TripListItem } from "./TripListItem";
+import { useTrips } from "../store/useTrips";
 
 export function TripList() {
   const [lastClickedTrip, setLastClickedTrip] = useState<Trip["id"]>();
+  const trips = useTrips((state) => state.trips);
 
   return (
     <>

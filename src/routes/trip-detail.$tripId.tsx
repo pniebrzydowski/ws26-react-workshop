@@ -1,18 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { trips } from "../_mocks_/trips";
+import { useTrips } from "../store/useTrips";
 
 export const Route = createFileRoute("/trip-detail/$tripId")({
   component: RouteComponent,
-  loader: async ({ params }) => {
-    const { tripId } = params;
-    const trip = trips.find((trip) => trip.id === Number(tripId));
-    return { trip };
-  },
 });
 
 function RouteComponent() {
   const { tripId } = Route.useParams();
-  const { trip } = Route.useLoaderData();
+  const getTripById = useTrips((state) => state.getTripById);
+  const trip = getTripById(Number(tripId));
 
   return (
     <>
